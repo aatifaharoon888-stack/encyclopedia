@@ -1,0 +1,105 @@
+/* Base */
+:root{
+  --bg1:#0f1020; --bg2:#111a3a; --bg3:#0a2a4a;
+  --card:#0b0f1f; --border:rgba(255,255,255,.08);
+  --text:#eaf1ff; --muted:#9fb3d9; --accent:#6aa6ff;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0; font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  color:var(--text); background: radial-gradient(1200px 600px at 10% 10%, #1a2a6c33, transparent),
+                      radial-gradient(900px 500px at 90% 20%, #b21f1f22, transparent),
+                      radial-gradient(1000px 700px at 50% 100%, #fdbb2d22, transparent),
+                      linear-gradient(120deg, var(--bg1), var(--bg2), var(--bg3));
+  overflow:hidden;
+}
+
+/* Animated background aura */
+.bg{
+  position:fixed; inset:-20vmax;
+  background:
+    radial-gradient(40vmax 40vmax at 20% 30%, #6aa6ff22, transparent 60%),
+    radial-gradient(35vmax 35vmax at 80% 20%, #ff7ad922, transparent 60%),
+    radial-gradient(45vmax 45vmax at 50% 80%, #8fffd522, transparent 60%);
+  filter: blur(40px);
+  animation: float 18s ease-in-out infinite alternate;
+  z-index:-1;
+}
+@keyframes float{
+  from{transform: translate3d(-3%, -2%, 0) scale(1)}
+  to{transform: translate3d(3%, 2%, 0) scale(1.05)}
+}
+
+/* Layout */
+.wrap{
+  min-height:100%;
+  display:grid;
+  place-items:center;
+  padding: clamp(16px, 4vw, 48px);
+}
+.card{
+  position:relative;
+  width:min(800px, 92vw);
+  padding: clamp(24px, 6vw, 48px);
+  border-radius:28px;
+  background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+  border:1px solid var(--border);
+  box-shadow: 0 20px 60px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.06);
+  backdrop-filter: blur(10px);
+  text-align:center;
+}
+.glow{
+  position:absolute; inset:-2px;
+  border-radius:30px;
+  background: conic-gradient(from 180deg, #6aa6ff33, #8fffd533, #ff7ad933, #6aa6ff33);
+  filter: blur(22px);
+  z-index:-1; opacity:.6;
+  animation: spin 20s linear infinite;
+}
+@keyframes spin{to{transform:rotate(1turn)}}
+
+/* Typography */
+h1{
+  margin:0 0 .4rem;
+  font-size: clamp(28px, 6vw, 56px);
+  line-height:1.1;
+  letter-spacing:.3px;
+  font-weight:800;
+  text-shadow: 0 2px 16px rgba(0,0,0,.35);
+}
+.tagline{
+  margin:.25rem 0 1.5rem;
+  color:var(--muted);
+  font-size: clamp(14px, 2.2vw, 18px);
+}
+
+/* Button */
+.btn{
+  appearance:none; border:1px solid var(--border);
+  background:linear-gradient(180deg, #ffffff15, #ffffff05);
+  color:var(--text); font-weight:600;
+  padding:.8rem 1.1rem; border-radius:14px;
+  cursor:pointer;
+  box-shadow: 0 10px 20px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.06);
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.btn:hover{ transform: translateY(-2px); box-shadow: 0 14px 26px rgba(0,0,0,.3) }
+.btn:active{ transform: translateY(0) }
+
+/* Fallback when JS is disabled */
+.noscript{display:inline}
+
+/* Small sparkle accents (pure CSS) */
+.card::after{
+  content:""; position:absolute; inset:0; pointer-events:none; border-radius:28px;
+  background:
+    radial-gradient(6px 6px at 20% 30%, #fff6, transparent 60%),
+    radial-gradient(6px 6px at 78% 22%, #fff5, transparent 60%),
+    radial-gradient(6px 6px at 60% 70%, #fff6, transparent 60%);
+  mix-blend-mode: screen; animation: twinkle 4s ease-in-out infinite;
+}
+@keyframes twinkle{
+  0%,100%{opacity:.3; filter:blur(.3px)}
+  50%{opacity:.8; filter:blur(0)}
+}
